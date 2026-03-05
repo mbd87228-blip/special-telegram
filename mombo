@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ໂຮງຮຽນວົງຈະເລີນພັດທະນາ</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Phetsarath+OT&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Phetsarath OT', 'Sarabun', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+            scroll-behavior: smooth;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        /* Header */
+        header {
+            background: #002147; /* ນ້ຳເງິນເຂັ້ມ */
+            color: #fff;
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            display: block;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0.3rem;
+            transition: 0.3s;
+            border-bottom: 2px solid transparent;
+            font-size: 1rem;
+        }
+        nav ul li a:hover {
+            border-bottom-color: #f5a623;
+            color: #f5a623;
+        }
+        .portal-btn {
+            background: #f5a623;
+            color: #002147;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .portal-btn:hover {
+            background: #e09416;
+            transform: scale(1.05);
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #fff;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #002147 0%, #1a3b5e 100%);
+            color: #fff;
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+        .hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .hero-content {
+            flex: 1 1 400px;
+        }
+        .hero-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            background: #f5a623;
+            color: #002147;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f5a623;
+            color: #f5a623;
+        }
+        .btn-outline:hover {
+            background: #f5a623;
+            color: #002147;
+        }
+        .hero-image {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: #002147;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            width: 80px;
+            height: 4px;
+            background: #f5a623;
+            display: block;
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-top: -2rem;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        /* About */
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 1 1 400px;
+        }
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .about-video {
+            flex: 1 1 400px;
+            text-align: center;
+        }
+        .about-video iframe {
+            width: 100%;
+            height: 315px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-color: #f5a623;
+        }
+        .card i {
+            font-size: 3rem;
+            color: #f5a623;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            margin-bottom: 0.8rem;
+            color: #002147;
+        }
+        /* Student Life */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .gallery-item {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+        .gallery-item .caption {
+            padding: 1rem;
+            font-weight: 600;
+            color: #002147;
+        }
+        /* Admissions */
+        .admissions-info {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .admissions-info ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        .admissions-info li {
+            margin: 0.8rem 0;
+            font-size: 1.1rem;
+        }
+        .admissions-info li i {
+            color: #28a745;
+            margin-right: 10px;
+        }
+        .fee-tag {
+            background: #002147;
+            color: #f5a623;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+        /* News */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .news-item {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .news-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .news-content {
+            padding: 1.5rem;
+        }
+        .news-date {
+            color: #f5a623;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .news-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #002147;
+        }
+        /* Calendar */
+        .calendar-wrapper {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        .calendar-header button {
+            background: #002147;
+            color: #fff;
+            border: none;
+            font-size: 1.2rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .calendar-header button:hover {
+            background: #f5a623;
+            color: #002147;
+        }
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-weight: 600;
+            background: #002147;
+            color: #fff;
+            padding: 0.8rem 0;
+            border-radius: 10px 10px 0 0;
+        }
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .calendar-days div {
+            background: #f9f9f9;
+            padding: 1rem 0.5rem;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 500;
+            min-height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .calendar-days div.event {
+            background: #f5a623;
+            color: #002147;
+            font-weight: 600;
+        }
+        .calendar-days div.event::after {
+            content: "📌";
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+        /* Parent Portal Preview */
+        .portal-preview {
+            background: linear-gradient(135deg, #f5a623, #ffc85b);
+            border-radius: 30px;
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+            color: #002147;
+            text-align: center;
+        }
+        .portal-preview h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .portal-preview p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .portal-form {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .portal-form input {
+            flex: 1 1 200px;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 50px;
+            outline: none;
+            font-family: inherit;
+        }
+        .portal-form button {
+            background: #002147;
+            color: #fff;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .portal-form button:hover {
+            background: #001a35;
+        }
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .contact-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .contact-card i {
+            font-size: 2.5rem;
+            color: #f5a623;
+            margin-bottom: 1rem;
+        }
+        .contact-card h4 {
+            margin-bottom: 0.8rem;
+            color: #002147;
+        }
+        .map-container {
+            margin: 2rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 300px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .contact-form {
+            max-width: 600px;
+            margin: 3rem auto 0;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #f5a623;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(245,166,35,0.2);
+        }
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        .line-oa {
+            background: #06c755;
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        /* Footer */
+        footer {
+            background: #002147;
+            color: #fff;
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+        .footer-links a:hover {
+            opacity: 1;
+            color: #f5a623;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            font-size: 1.8rem;
+            margin: 1.5rem 0;
+        }
+        .social-icons a {
+            color: #fff;
+            transition: 0.3s;
+        }
+        .social-icons a:hover {
+            color: #f5a623;
+        }
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #002147;
+                padding: 1rem 0;
+                margin-top: 1rem;
+                text-align: center;
+                gap: 0.8rem;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .portal-btn {
+                margin-top: 0.5rem;
+            }
+            .hero .container {
+                flex-direction: column;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>ໂຮງຮຽນວົງຈະເລີນພັດທະນາ</h1>
+                <span>ຄໍາຂວັນ</span>
+            </div>
+            <nav>
+                <div class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></div>
+                <ul id="nav-menu">
+                    <li><a href="#home">ໜ້າຫຼັກ</a></li>
+                    <li><a href="#about">ກ່ຽວກັບ</a></li>
+                    <li><a href="#academics">ວິຊາການ</a></li>
+                    <li><a href="#student-life">ຊີວິດນັກຮຽນ</a></li>
+                    <li><a href="#admissions">ຮັບນັກຮຽນ</a></li>
+                    <li><a href="#news">ຂ່າວສານ</a></li>
+                    <li><a href="#calendar">ປະຕິທິນ</a></li>
+                    <li><a href="#contact">ຊ່ອງທາງການຕິດຕໍ່</a></li>
+                </ul>
+            </nav>
+            <a href="#parent-portal" class="portal-btn"><i class="fas fa-user-lock"></i> ຜູ້ປົກຄອງ</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>ສ້າງສະພາບແວດລ້ອມທີ່ເໝາະສົມໃນການສຶກສາ</h2>
+                <p>ໂຮງຮຽນແບບຢ່າງ ທີ່ສ້າງຄວາມຮູ້ຄວາມເຂົ້າໃຈໃຫ້ນັກຮຽນ ເພື່ອກ້າວເຂົ້າສູ່ອະນາຄົດທີ່ສົດໃສ</p>
+                <div class="hero-buttons">
+                    <a href="#admissions" class="btn">ຂໍ້ມູນການຮັບສະໝັກ</a>
+                    <a href="#about" class="btn btn-outline">ກ່ຽວກັບເຮົາ</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="ນັກຮຽນກຳລັງຮຽນຢູ່ໃນຫ້ອງຮຽນ">
+            </div>
+        </div>
+    </section>
+
+    <!-- ກ່ຽວກັບໂຮງຮຽນ -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">ຂໍ້ມູນກ່ຽວກັບໂຮງຮຽນ</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>ດ້ວຍຄວາມມຸ່ງໝັ້ນໃນການສະໜອງການສຶກສາຮອບດ້ານໃຫ້ຊາວໜຸ່ມທ້ອງຖິ່ນ, ປະຈຸບັນພວກເຮົາໄດ້ສະເໜີຫຼັກສູດທີ່ທັນສະໄໝ, ຄູສອນທີ່ມີຄຸນວຸດທິ, ແລະ ສະພາບແວດລ້ອມແຫ່ງການຮຽນຮູ້ທີ່ສະດວກ. ພວກເຮົາສຸມໃສ່ການພັດທະນາທັກສະທາງວິຊາການ, ຄຸນຄ່າທາງດ້ານສິນທຳ, ແລະທັກສະຊີວິດ.</p>
+                    <p>ວິໄສທັດຂອງພວກເຮົາແມ່ນ "ເປັນຜູ້ນຳໃນການພັດທະນານັກສຶກສາໃຫ້ມີຄຸນນະພາບສຳລັບສັງຄົມ", ເພື່ອສືບຕໍ່ພັດທະນາຫຼັກສູດແລະສ້າງຊຸມຊົນການຮຽນຮູ້ທີ່ເຂັ້ມແຂງ.</p>
+                </div>
+                <div class="gallery">
+                    <div class="gallery-item" style="background: #000; padding: 0;">
+                        <iframe width="100%" height="280" 
+                                src="https://www.youtube.com/embed/5v-pgdoRB2E" 
+                                title="ຄລິບກິດຈະກຳໂຮງຮຽນ" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                        </iframe>
+                        <div class="caption">ຄລິບກິດຈະກຳມ່ວນໆ ຂອງນັກຮຽນ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ວິຊາການ/ຫຼັກສູດ -->
+    <section id="academics" style="background: #f0f5fa;">
+        <div class="container">
+            <h2 class="section-title">ຫຼັກສູດການຮຽນການສອນ</h2>
+            <p class="section-subtitle">ເຮົາເປີດສອນໃນລະດັບຊັ້ນສູງຂອງແຕ່ລະສາຍ</p>
+            <div class="card-grid">
+                <div class="card">
+                    <i class="fas fa-flask"></i>
+                    <h3>ພາສາອັງກິດ</h3>
+                    <p>ວິຊາພາສາອັງກິດຄອບຄຸມການຮຽນຮູ້ພື້ນຖານວັດທະນະທຳໄປຈົນເຖິງການ ການເວົ້າ,ການຂຽນ,ວັດທະນະທຳແລະວັນນະຄະດີ</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-language"></i>
+                    <h3>ພາສາຈີນ</h3>
+                    <p>ວິຊາພາສາຈີນຄອບຄຸມການຮຽນຮູ້ພື້ນຖານວັດທະນະທຳໄປຈົນເຖິງການ ການເວົ້າ,ການຂຽນ,ວັດທະນະທຳແລະວັນນະຄະດີ</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>ພາກວິຊາບໍລິຫານທຸລະກິດສາຂາບັນຊີ</h3>
+                    <p>ສອນກ່ຽວກັບການຮວບລວມ,ບັນທຶກຈຳແນກ,ສະຫຼຸບຜົນແລະລາຍງານຂໍ້ມູນທາງການເງິນ</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-robot"></i>
+                    <h3>ວິທະຍາສາດຄອມພິວເຕີ ແລະ ການສື່ສານ</h3>
+                    <p>ເສີມສ້າງການນຳໃຊ້ Microsoft office ການຂຽນໂຄດ ການຊ່ອມແປງແລະຕິດຕັ້ງໂປຣແກຣມຄອມພິວເຕີ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ຊີວິດນັກຮຽນ -->
+    <section id="student-life">
+        <div class="container">
+            <h2 class="section-title">ຊີວິດນັກຮຽນ</h2>
+            <p class="section-subtitle">ບໍ່ພຽງແຕ່ການຮຽນ ແຕ່ເປັນປະສົບການຊີວິດ</p>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="ຊົມດົນຕີ">
+                    <div class="caption">ປະທົມນິເທດ</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1526976668912-1a811878dd37?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="ກິລາສີ">
+                    <div class="caption">ຮັບນ້ອງໃໝ່</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1501290836517-b22a21c522a4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="ທັດສະນະສຶກສາ">
+                    <div class="caption">ການຮຽນຮູ້</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="ນິທັດສະການວິຊາການ">
+                    <div class="caption">ທັດສະນະສຶກສາ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ການຮັບສະໝັກ -->
+    <section id="admissions" style="background: #f0f5fa;">
+        <div class="container">
+            <h2 class="section-title">ຮັບສະໝັກນັກຮຽນ</h2>
+            <div class="admissions-info">
+                <p style="font-size: 1.2rem;">ເປີດພາກຮຽນໃໝ່ ເດືອນ 9 ຂອງທຸກປີ</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> ປີ 1 ສອງເທມ ເທມລະ 1,600,000 ກີບ</li>
+                    <li><i class="fas fa-check-circle"></i> ປີ 2 ສອງເທມ ເທມລະ 1,700,000 ກີບ</li>
+                    <li><i class="fas fa-check-circle"></i> ປີ 3 ສອງເທມ ເທມລະ 1,800,000 ກີບ</li>
+                </ul>
+                <div class="fee-tag">💰 ຄ່າເທມໂດຍປະມານ: ເລີ່ມຕົ້ນ 1,500,000 ກີບ/ເທມ (ລວມກິດຈະກຳ)</div>
+                <p><strong>ທຶນການສຶກສາ:</strong> ມີທຶນການສຶກສາ ສຳລັບນັກຮຽນ ທີ່ຮຽນເກັ່ງ</p>
+                <a href="#" class="btn" style="margin-top: 1.5rem;"><i class="fas fa-download"></i> ດາວໂຫຼດເອກະສານສະໝັກ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ຂ່າວສານແລະກິດຈະກຳ -->
+    <section id="news">
+        <div class="container">
+            <h2 class="section-title">ຂ່າວສານແລະກິດຈະກຳ</h2>
+            <div class="news-grid">
+                <div class="news-item">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="ວັນເດັກ">
+                    <div class="news-content">
+                        <div class="news-date">9 ມີນາ 2026</div>
+                        <h3 class="news-title">ສົ່ງບົດຈົບຊັ້ນ</h3>
+                        <p>ເມື່ອບົດຈົບຊັ້ນຜ່ານອາຈານແນະນຳແລ້ວ ໃຫ້ນຳບົດມາສົ່ງທີ່ໂຮງຮຽນ</p>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="ຫ້ອງສະໝຸດ">
+                    <div class="news-content">
+                        <div class="news-date">16 ມີນາ 2026</div>
+                        <h3 class="news-title">ສົ່ງບົດຈົບຊັ້ນເຂົ້າຫ້ອງວິຊາການ</h3>
+                        <p>ເມື່ອບົດຈົບຊັ້ນຜ່ານທາງໂຮງຮຽນແລະຖືກຕ້ອງສົມບູນ ຄູອາຈານທີ່ຮັບຜິດຊອບຈະນຳບົດໄປສົ່ງທີ່ຫ້ອງວິຊາການ</p>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="ກິລາສີ">
+                    <div class="news-content">
+                        <div class="news-date">29-30 ມີນາ 2026</div>
+                        <h3 class="news-title">ປ້ອງກັນບົດຈົບຊັ້ນ</h3>
+                        <p>ໃຫ້ນັກຮຽນແຕ່ລະກຸ່ມເຂົ້າມາປ້ອງກັນບົດຂອງຕົນ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ປະຕິທິນກິດຈະກຳ -->
+    <section id="calendar" style="background: #f0f5fa;">
+        <div class="container">
+            <h2 class="section-title">ປະຕິທິນກິດຈະກຳ</h2>
+            <div class="calendar-wrapper">
+                <div class="calendar-header">
+                    <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                    <span id="monthYear"></span>
+                    <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-weekdays">
+                    <div>ອາທິດ</div><div>ຈັນ</div><div>ຄານ</div><div>ພຸດ</div><div>ພະຫັດ</div><div>ສຸກ</div><div>ເສົາ</div>
+                </div>
+                <div class="calendar-days" id="calendarDays"></div>
+                <p style="margin-top: 1.5rem; font-style: italic;">📌 ວັນທີມີສີເຫຼືອງແມ່ນວັນສຳຄັນ / ກິດຈະກຳຂອງໂຮງຮຽນ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parent Portal (ສຳລັບຜູ້ປົກຄອງ) -->
+    <section id="parent-portal">
+        <div class="container">
+            <div class="portal-preview">
+                <h3><i class="fas fa-user-graduate"></i> ພື້ນທີ່ສຳລັບຜູ້ປົກຄອງ (Parent Portal)</h3>
+                <p>ເຂົ້າສູ່ລະບົບເພື່ອ ເບິ່ງຂໍ້ມູນລູກຫຼານ ຕາຕະລາງຮຽນ ວຽກບ້ານ ຜົນການຮຽນ ແລະຂ່າວສານຕ່າງໆ</p>
+                <div class="portal-form">
+                    <input type="text" placeholder="ຊື່ຜູ້ໃຊ້ (ລະຫັດຂອງຜູ້ປົກຄອງ)">
+                    <input type="password" placeholder="ລະຫັດຜ່ານ">
+                    <button type="button">ເຂົ້າສູ່ລະບົບ</button>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">ຍັງບໍ່ໄດ້ລົງທະບຽນ? <a href="#" style="color: #002147; text-decoration: underline;">ຕິດຕໍ່ໂຮງຮຽນ</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ຕິດຕໍ່ພວກເຮົາ -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">ຕິດຕໍ່ພວກເຮົາ</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>ທີ່ຕັ້ງ</h4>
+                    <p>123 ທາງເລກ 7 ໃນເມືອງແປກ</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h4>ໂທລະສັບ</h4>
+                    <p>061-212 307</p>
+                    <p>020 5422 8919</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>ອີເມລ</h4>
+                    <p>info@school.example</p>
+                    <p>admissions@school.example</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-line"></i>
+                    <h4>LINE Official</h4>
+                    <p>@schoolofficial</p>
+                    <a href="#" class="line-oa"><i class="fab fa-line"></i> ເພີ່ມເພື່ອນ</a>
+                </div>
+            </div>
+            <!-- ແຜນທີ່ (ຕົວຢ່າງ) -->
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3874.573300447687!2d100.50104131534475!3d13.847727990292!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e29b3b8d1b3b3b%3A0x8e8e8e8e8e8e8e8e!2z4Lih4Lir4Liy4Lin4Li04LiX4Lii4Liy4Lil4Lix4Lii4LiZ4Liq4Lix4LiV4Lil4Li04LiZ4LiE4Lir4LiZ4LmJ4Liy4LiZ!5e0!3m2!1sth!2sth!4v1710000000000" allowfullscreen></iframe>
+            </div>
+            <!-- ແບບຟອມຕິດຕໍ່ -->
+            <div class="contact-form">
+                <h3 style="text-align: center; margin-bottom: 2rem;">ຕິດຕໍ່ຫາພວກເຮົາ</h3>
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <input type="text" placeholder="ຊື່ ແລະ ນາມສະກຸນ" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="ອີເມລ" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="ເບີໂທ">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="ຂໍ້ຄວາມ..." required></textarea>
+                    </div>
+                    <div style="text-align: center;">
+                        <button type="submit" class="btn">ສົ່ງຂໍ້ຄວາມ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo">
+                <h2 style="color: #fff;">ໂຮງຮຽນວົງຈະເລີນພັດທະນາ</h2>
+                <span>ຄໍາຂວັນ</span>
+            </div>
+            <div class="footer-links">
+                <a href="#home">ໜ້າຫຼັກ</a>
+                <a href="#about">ກ່ຽວກັບເຮົາ</a>
+                <a href="#academics">ວິຊາການ</a>
+                <a href="#student-life">ຊີວິດນັກຮຽນ</a>
+                <a href="#admissions">ຮັບນັກຮຽນ</a>
+                <a href="#news">ຂ່າວສານ</a>
+                <a href="#calendar">ປະຕິທິນ</a>
+                <a href="#contact">ຕິດຕໍ່ພວກເຮົາ</a>
+                <a href="#parent-portal">ຜູ້ປົກຄອງ</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-line"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p style="margin-top: 2rem;">&copy; 2026 ໂຮງຮຽນວົງຈະເລີນພັດທະນາ. ສະຫງວນລິຂະສິດ. ເວັບໄຊຢ່າງເປັນທາງການ</p>
+        </div>
+    </footer>
+
+    <script>
+        // ເມນູມືຖື
+        const toggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('nav-menu');
+        toggle.addEventListener('click', () => {
+            menu.classList.toggle('active');
+        });
+
+        // ປະຕິທິນກິດຈະກຳ (ໄດນາມິກ)
+        const monthNames = ["ມັງກອນ", "ກຸມພາ", "ມີນາ", "ເມສາ", "ພຶດສະພາ", "ມິຖຸນາ", "ກໍລະກົດ", "ສິງຫາ", "ກັນຍາ", "ຕຸລາ", "ພະຈິກ", "ທັນວາ"];
+        let currentDate = new Date();
+        let currentMonth = currentDate.getMonth();
+        let currentYear = currentDate.getFullYear();
+
+        function renderCalendar(month, year) {
+            const monthYearElem = document.getElementById('monthYear');
+            monthYearElem.innerText = monthNames[month] + ' ' + (year + 543); // ສະແດງປີ ພ.ສ.
+
+            const firstDay = new Date(year, month, 1).getDay(); // 0 = ອາທິດ
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            let daysHtml = '';
+            for (let i = 0; i < firstDay; i++) {
+                daysHtml += '<div></div>';
+            }
+            for (let d = 1; d <= daysInMonth; d++) {
+                // ຕົວຢ່າງເຫດການ: ວັນທີ 10, 20, 30 ຂອງທຸກເດືອນ
+                const hasEvent = (d === 10 || d === 20 || d === 30) ? 'event' : '';
+                daysHtml += `<div class="${hasEvent}">${d}</div>`;
+            }
+            document.getElementById('calendarDays').innerHTML = daysHtml;
+        }
+
+        document.getElementById('prevMonth').addEventListener('click', () => {
+            if (currentMonth === 0) {
+                currentMonth = 11;
+                currentYear -= 1;
+            } else {
+                currentMonth -= 1;
+            }
+            renderCalendar(currentMonth, currentYear);
+        });
+
+        document.getElementById('nextMonth').addEventListener('click', () => {
+            if (currentMonth === 11) {
+                currentMonth = 0;
+                currentYear += 1;
+            } else {
+                currentMonth += 1;
+            }
+            renderCalendar(currentMonth, currentYear);
+        });
+
+        renderCalendar(currentMonth, currentYear);
+
+        // ປ້ອງກັນການຣີເຟຣຊເມື່ອຄລິກ submit ໃນຟອມຕົວຢ່າງ
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('ແບບຟອມນີ້ເປັນຕົວຢ່າງເທົ່ານັ້ນ (ບໍ່ໄດ້ສົ່ງຂໍ້ມູນຈິງ)');
+            });
+        });
+    </script>
+</body>
+</html>
